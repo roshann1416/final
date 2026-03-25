@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AvailBook – Book Anything, Anytime, Anywhere</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader">
+    <div class="loader-logo">
+      <span class="logo-mark">A</span>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">✦</span> AvailBook
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#booking" class="nav-link">Book Now</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#login" class="btn-ghost">Log In</a>
+        <a href="#signup" class="btn-primary">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+      <div class="hero-circle c3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🇳🇵 Now available in Nepal</div>
+      <h1 class="hero-title">
+        Book <em>Anything</em>,<br/>Anytime, Anywhere
+      </h1>
+      <p class="hero-sub">From movies to meals, salons to spas — AvailBook is your all-in-one appointment companion.</p>
+      <div class="hero-search">
+        <div class="search-box">
+          <i data-feather="search" class="search-icon"></i>
+          <input type="text" id="heroSearch" placeholder="Search movies, salons, restaurants…" />
+          <button class="search-btn" onclick="handleSearch()">Find Now</button>
+        </div>
+        <div class="search-tags">
+          <span class="tag" onclick="setSearch('Movies')">🎬 Movies</span>
+          <span class="tag" onclick="setSearch('Haircuts')">💇 Haircuts</span>
+          <span class="tag" onclick="setSearch('Restaurants')">🍽 Restaurants</span>
+          <span class="tag" onclick="setSearch('Spa')">💆 Spa</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>12K+</strong><span>Bookings Today</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>850+</strong><span>Service Partners</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.9★</strong><span>User Rating</span></div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES ========== -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Explore</span>
+        <h2>What are you <em>booking</em> today?</h2>
+        <p>Tap a category to explore available services near you</p>
+      </div>
+      <div class="category-grid">
+        <div class="cat-card" data-cat="movies" onclick="filterServices('movies')">
+          <div class="cat-icon">🎬</div>
+          <h3>Movies</h3>
+          <p>120+ cinemas</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+        <div class="cat-card" data-cat="haircuts" onclick="filterServices('haircuts')">
+          <div class="cat-icon">💇</div>
+          <h3>Haircuts</h3>
+          <p>240+ salons</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+        <div class="cat-card" data-cat="restaurants" onclick="filterServices('restaurants')">
+          <div class="cat-icon">🍽</div>
+          <h3>Restaurants</h3>
+          <p>380+ eateries</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+        <div class="cat-card" data-cat="spa" onclick="filterServices('spa')">
+          <div class="cat-icon">💆</div>
+          <h3>Spa & Wellness</h3>
+          <p>95+ centers</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+        <div class="cat-card" data-cat="fitness" onclick="filterServices('fitness')">
+          <div class="cat-icon">🏋️</div>
+          <h3>Fitness</h3>
+          <p>60+ gyms</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+        <div class="cat-card" data-cat="events" onclick="filterServices('events')">
+          <div class="cat-icon">🎉</div>
+          <h3>Events</h3>
+          <p>200+ venues</p>
+          <div class="cat-arrow"><i data-feather="arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Featured</span>
+        <h2>Top-Rated <em>Services</em></h2>
+        <p>Handpicked favorites loved by thousands of users</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="applyFilter(this,'all')">All</button>
+        <button class="filter-btn" onclick="applyFilter(this,'movies')">🎬 Movies</button>
+        <button class="filter-btn" onclick="applyFilter(this,'haircuts')">💇 Salons</button>
+        <button class="filter-btn" onclick="applyFilter(this,'restaurants')">🍽 Restaurants</button>
+        <button class="filter-btn" onclick="applyFilter(this,'spa')">💆 Spa</button>
+        <button class="filter-btn" onclick="applyFilter(this,'fitness')">🏋️ Fitness</button>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="services-grid" id="servicesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING ========== -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-info">
+          <span class="section-tag">Book Now</span>
+          <h2>Reserve Your <em>Spot</em> in Seconds</h2>
+          <p>Fast, simple, and confirmation straight to your inbox.</p>
+          <ul class="booking-perks">
+            <li><i data-feather="check-circle"></i> Instant confirmation</li>
+            <li><i data-feather="check-circle"></i> Free cancellation (24h)</li>
+            <li><i data-feather="check-circle"></i> Secure payments via eSewa / Khalti</li>
+            <li><i data-feather="check-circle"></i> SMS & email reminders</li>
+          </ul>
+        </div>
+        <div class="booking-form-card">
+          <h3>Make an Appointment</h3>
+          <form id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="serviceSelect">Service Type</label>
+              <div class="select-wrap">
+                <select id="serviceSelect" required>
+                  <option value="">Choose a service…</option>
+                  <option value="movies">🎬 Movies</option>
+                  <option value="haircuts">💇 Haircut / Salon</option>
+                  <option value="restaurants">🍽 Restaurant</option>
+                  <option value="spa">💆 Spa & Wellness</option>
+                  <option value="fitness">🏋️ Fitness / Gym</option>
+                  <option value="events">🎉 Events</option>
+                </select>
+                <i data-feather="chevron-down"></i>
+              </div>
+              <span class="field-error" id="serviceErr"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookDate">Date</label>
+                <div class="input-icon-wrap">
+                  <i data-feather="calendar"></i>
+                  <input type="date" id="bookDate" required />
+                </div>
+                <span class="field-error" id="dateErr"></span>
+              </div>
+              <div class="form-group">
+                <label for="bookTime">Time</label>
+                <div class="input-icon-wrap">
+                  <i data-feather="clock"></i>
+                  <input type="time" id="bookTime" required />
+                </div>
+                <span class="field-error" id="timeErr"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bookName">Full Name</label>
+              <div class="input-icon-wrap">
+                <i data-feather="user"></i>
+                <input type="text" id="bookName" placeholder="Aarav Sharma" required />
+              </div>
+              <span class="field-error" id="nameErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="bookEmail">Email</label>
+              <div class="input-icon-wrap">
+                <i data-feather="mail"></i>
+                <input type="email" id="bookEmail" placeholder="aarav@example.com" required />
+              </div>
+              <span class="field-error" id="emailErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="bookPhone">Phone (optional)</label>
+              <div class="input-icon-wrap">
+                <i data-feather="phone"></i>
+                <input type="tel" id="bookPhone" placeholder="+977 98XXXXXXXX" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+              <i data-feather="calendar"></i> Confirm Booking
+            </button>
+          </form>
+          <div id="bookingSuccess" class="booking-success hidden">
+            <div class="success-icon">✓</div>
+            <h4>Booking Confirmed!</h4>
+            <p>A confirmation has been sent to your email.</p>
+            <button onclick="resetBooking()" class="btn-ghost">Book Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple</span>
+        <h2>How AvailBook <em>Works</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i data-feather="search"></i></div>
+          <h4>Search</h4>
+          <p>Find your preferred service by category, location, or name.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i data-feather="calendar"></i></div>
+          <h4>Select Slot</h4>
+          <p>Pick a date and time that suits your schedule.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i data-feather="credit-card"></i></div>
+          <h4>Pay Securely</h4>
+          <p>Pay with eSewa, Khalti, or card — fully encrypted.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon"><i data-feather="check-circle"></i></div>
+          <h4>Show Up</h4>
+          <p>Receive your confirmation and enjoy your booking!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Reviews</span>
+        <h2>What Our <em>Users</em> Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Booked a haircut in under 2 minutes. No phone calls, no waiting — just confirmed! AvailBook changed how I plan my week."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#60BB46">P</div>
+            <div><strong>Priya Thapa</strong><span>Kathmandu</span></div>
+          </div>
+        </div>
+        <div class="testi-card featured">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Restaurant reservations used to stress me out. AvailBook makes it so smooth — I can book, modify, and cancel from my phone."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#2d9a1f">R</div>
+            <div><strong>Rohan Karki</strong><span>Pokhara</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p>"The movie seat selection feature is brilliant. I can finally plan movie nights without calling the cinema. 10/10 experience."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:#4aaa33">S</div>
+            <div><strong>Sita Maharjan</strong><span>Bhaktapur</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AUTH MODALS ========== -->
+  <div class="modal-overlay" id="authOverlay" onclick="closeModal()">
+    <!-- Login -->
+    <div class="auth-modal" id="loginModal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()"><i data-feather="x"></i></button>
+      <div class="auth-logo">✦ AvailBook</div>
+      <h3>Welcome Back</h3>
+      <p class="auth-sub">Sign in to manage your bookings</p>
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-icon-wrap">
+            <i data-feather="mail"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <span class="field-error" id="lEmailErr"></span>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <i data-feather="lock"></i>
+            <input type="password" id="loginPass" placeholder="••••••••" required />
+          </div>
+          <span class="field-error" id="lPassErr"></span>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Log In</button>
+      </form>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="btn-social"><img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="G"/> Continue with Google</button>
+      <p class="auth-switch">Don't have an account? <a href="#signup" onclick="switchToSignup()">Sign up</a></p>
+    </div>
+
+    <!-- Signup -->
+    <div class="auth-modal hidden" id="signupModal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()"><i data-feather="x"></i></button>
+      <div class="auth-logo">✦ AvailBook</div>
+      <h3>Create Account</h3>
+      <p class="auth-sub">Join thousands booking smarter</p>
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-icon-wrap">
+            <i data-feather="user"></i>
+            <input type="text" id="signupName" placeholder="Your full name" required />
+          </div>
+          <span class="field-error" id="sNameErr"></span>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-icon-wrap">
+            <i data-feather="mail"></i>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required />
+          </div>
+          <span class="field-error" id="sEmailErr"></span>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <i data-feather="lock"></i>
+            <input type="password" id="signupPass" placeholder="Min 8 characters" required />
+          </div>
+          <span class="field-error" id="sPassErr"></span>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Create Account</button>
+      </form>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="btn-social"><img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="G"/> Continue with Google</button>
+      <p class="auth-switch">Already have an account? <a href="#login" onclick="switchToLogin()">Log in</a></p>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">✦ AvailBook</div>
+          <p>Your all-in-one booking platform for every service, every occasion.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i data-feather="facebook"></i></a>
+            <a href="#" aria-label="Instagram"><i data-feather="instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i data-feather="twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-feather="linkedin"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">Movie Tickets</a></li>
+            <li><a href="#">Salon Bookings</a></li>
+            <li><a href="#">Restaurant Tables</a></li>
+            <li><a href="#">Spa Appointments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:hello@availbook.np"><i data-feather="mail"></i> hello@availbook.np</a></li>
+            <li><a href="tel:+97714XXXXXX"><i data-feather="phone"></i> +977 1-4XXXXXX</a></li>
+            <li><a href="#"><i data-feather="map-pin"></i> Kathmandu, Nepal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 AvailBook. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i data-feather="arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+  <script>feather.replace();</script>
+</body>
+</html>
